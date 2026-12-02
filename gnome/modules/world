@@ -1,3 +1,13 @@
+# All gstreamer modules
+gst-editing-services
+gst-plugins-bad
+gst-plugins-ugly
+gst-rtsp-server
+gstreamer-vaapi
+gst-python
+gst-devtools
+gst-plugins-rs
+# World apps
 elastic
 cozy
 emblem
@@ -156,7 +166,6 @@ webfont-kit-generator
 # cozy
 python3-peewee
 # libdazzle -- found in gnome-calendar section
-# gst-plugins-ugly - found in previous module
 cozy
 # giara
 # blueprint-compiler -- found in a previous application
@@ -189,7 +198,6 @@ clutter-gst
 gnome-video-effects
 cheese
 # Snapshot
-gst-plugins-rs
 snapshot
 # nautilus-python
 nautilus-python
@@ -228,7 +236,6 @@ eartag
 # python3-turtle
 python3-turtle
 # showtime
-gst-plugins-rs
 showtime
 # sound-juicer
 libmusicbrainz5
