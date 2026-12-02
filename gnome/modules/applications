@@ -46,12 +46,6 @@ gupnp
 gupnp-av
 gupnp-dlna
 gupnp-tools
-gst-editing-services
-gst-plugins-bad
-gst-plugins-ugly
-gst-rtsp-server
-gstreamer-vaapi
-gst-python
 rygel
 totem
 python3-liblouis
@@ -64,5 +58,3 @@ epiphany
 Fragments
 meld
 ghex
-gst-devtools
-gst-plugins-rs
