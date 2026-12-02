@@ -30,7 +30,7 @@ GNOMEGITURI="https://github.com/GNOME/"
 DEFMODS="dia"
 
 # Preferred branch to check out from if it exists (HEAD otherwise):
-DEFBRANCH="ad68cc378b7a187706bc2648c48b44d16fb80819"
+DEFBRANCH="893e23f2e09a2d03eaa1e56e502548c99214723d"
 #DEFBRANCH="main"
 
 # Shrink the tarball by removing git repository metadata:
