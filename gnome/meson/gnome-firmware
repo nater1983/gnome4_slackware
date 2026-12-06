@@ -1,3 +1,7 @@
+sed -i \
+'s/fwupd_client_update_metadata_bytes_finish(FWUPD_CLIENT(source), res, \&error)/fwupd_client_refresh_remote_finish(FWUPD_CLIENT(source), res, \&error)/' \
+src/gfu-main.c
+
 mkdir build
 cd build
   CFLAGS="$SLKCFLAGS" \
