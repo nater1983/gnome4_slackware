@@ -8,7 +8,7 @@
  	gboolean daemon_alive;
  } GfuMain;
 
-@@ -1105,18 +1106,34 @@
+@@ -1105,19 +1106,36 @@
  }
 
  static void
