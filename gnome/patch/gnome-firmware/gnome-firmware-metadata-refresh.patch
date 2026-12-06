@@ -1,5 +1,11 @@
 --- a/src/gfu-main.c
 +++ b/src/gfu-main.c
+@@ -1,4 +1,5 @@
+ static void
+ gfu_main_refresh_remote(GfuMain *self)
+ {
++	self->refresh_count++;
+ #if FWUPD_CHECK_VERSION(2, 0, 0)
 @@ -43,6 +43,7 @@
  	gchar *report_devices_payload;
  	GPtrArray *devices;
