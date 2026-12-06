@@ -7,10 +7,10 @@
 +	guint refresh_count;
  	gboolean daemon_alive;
  } GfuMain;
- 
+
 @@ -1105,28 +1106,40 @@
  }
- 
+
  static void
 +gfu_main_refresh_complete(GfuMain *self)
 +{
@@ -33,7 +33,7 @@
  {
  	GfuMain *self = (GfuMain *)user_data;
  	g_autoptr(GError) error = NULL;
- 
+
 -	g_debug("refresh remote callback entered");
 -
  	if (!fwupd_client_refresh_remote_finish(FWUPD_CLIENT(source), res, &error)) {
@@ -50,7 +50,7 @@
 +
 +	gfu_main_refresh_complete(self);
  }
- 
+
  static void
  gfu_main_refresh_remote(GfuMain *self)
  {
@@ -80,7 +80,7 @@
  	}
 +	gfu_main_refresh_complete(self);
  }
- 
+
  #if FWUPD_CHECK_VERSION(1, 9, 20)
 @@ -1637,6 +1653,7 @@
  gfu_main_activate_refresh_metadata(GSimpleAction *simple, GVariant *parameter, gpointer user_data)
