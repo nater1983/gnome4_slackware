@@ -8,9 +8,7 @@
  	gboolean daemon_alive;
  } GfuMain;
 
-@@ -1105,19 +1106,36 @@
- }
-
+@@ -1106,3 +1106,20 @@
  static void
 +gfu_main_refresh_complete(GfuMain *self)
 +{
@@ -31,11 +29,8 @@
 +static void
  gfu_main_refresh_remote_cb(GObject *source, GAsyncResult *res, gpointer user_data)
  {
- 	GfuMain *self = (GfuMain *)user_data;
- 	g_autoptr(GError) error = NULL;
-
--	if (!fwupd_client_update_metadata_bytes_finish(FWUPD_CLIENT(source), res, &error)) {
-+	if (!fwupd_client_update_metadata_bytes_finish(FWUPD_CLIENT(source), res, &error)) {
+@@ -1112,11 +1129,13 @@
+ 	if (!fwupd_client_update_metadata_bytes_finish(FWUPD_CLIENT(source), res, &error)) {
  		/* TRANSLATORS: the list of available firmware failed to be updated */
  		gfu_main_error_dialog(self, _("Refreshing Metadata Failed"), error->message);
 -		return;
@@ -51,7 +46,7 @@
  #if FWUPD_CHECK_VERSION(2, 0, 0)
  	fwupd_client_refresh_remote_async(self->client,
  					  self->remote_lvfs,
-@@ -1168,6 +1185,7 @@
+@@ -1168,6 +1187,7 @@
  	if (remotes == NULL) {
  		/* TRANSLATORS: fwupd refused us data */
  		gfu_main_error_dialog(self, _("Getting Remotes Failed"), error->message);
@@ -59,7 +54,7 @@
  		return;
  	}
  	for (guint i = 0; i < remotes->len; i++) {
-@@ -1176,6 +1194,7 @@
+@@ -1176,6 +1196,7 @@
  			continue;
  		if (fwupd_remote_get_kind(remote) != FWUPD_REMOTE_KIND_DOWNLOAD)
  			continue;
@@ -67,7 +62,7 @@
  #if FWUPD_CHECK_VERSION(2, 0, 0)
  		/* should this be a single async action? */
  		fwupd_client_refresh_remote_async(self->client,
-@@ -1192,6 +1211,7 @@
+@@ -1192,6 +1213,7 @@
  						  self);
  #endif
  	}
@@ -75,7 +70,7 @@
  }
 
  #if FWUPD_CHECK_VERSION(1, 9, 20)
-@@ -1637,6 +1657,7 @@
+@@ -1637,6 +1659,7 @@
  gfu_main_activate_refresh_metadata(GSimpleAction *simple, GVariant *parameter, gpointer user_data)
  {
  	GfuMain *self = (GfuMain *)user_data;
