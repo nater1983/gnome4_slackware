@@ -1,0 +1,92 @@
+--- a/src/gfu-main.c
++++ b/src/gfu-main.c
+@@ -43,6 +43,7 @@
+ 	gchar *report_devices_payload;
+ 	GPtrArray *devices;
+ 	FwupdRemote *remote_lvfs;
++	guint refresh_count;
+ 	gboolean daemon_alive;
+ } GfuMain;
+ 
+@@ -1105,28 +1106,40 @@
+ }
+ 
+ static void
++gfu_main_refresh_complete(GfuMain *self)
++{
++	GtkRevealer *revealer;
++
++	g_return_if_fail(self->refresh_count > 0);
++
++	self->refresh_count--;
++	if (self->refresh_count != 0)
++		return;
++
++	revealer = GTK_REVEALER(
++	    gtk_builder_get_object(self->builder, "revealer"));
++	gtk_revealer_set_reveal_child(revealer, FALSE);
++	g_debug("all metadata refresh operations completed");
++}
++
++static void
+ gfu_main_refresh_remote_cb(GObject *source, GAsyncResult *res, gpointer user_data)
+ {
+ 	GfuMain *self = (GfuMain *)user_data;
+ 	g_autoptr(GError) error = NULL;
+ 
+-	g_debug("refresh remote callback entered");
+-
+ 	if (!fwupd_client_refresh_remote_finish(FWUPD_CLIENT(source), res, &error)) {
+-		g_debug("refresh remote failed: %s", error->message);
+ 		/* TRANSLATORS: the list of available firmware failed to be updated */
+ 		gfu_main_error_dialog(self, _("Refreshing Metadata Failed"), error->message);
+-		return;
+-	}
+-
+-	g_debug("refresh remote completed successfully");
+-	g_debug("final fwupd status: %s",
+-		fwupd_status_to_string(fwupd_client_get_status(self->client)));
++	}
++
++	gfu_main_refresh_complete(self);
+ }
+ 
+ static void
+ gfu_main_refresh_remote(GfuMain *self)
+ {
++	self->refresh_count++;
+ #if FWUPD_CHECK_VERSION(2, 0, 0)
+ 	fwupd_client_refresh_remote_async(self->client,
+ 					  self->remote_lvfs,
+@@ -1168,6 +1181,7 @@
+ 	if (remotes == NULL) {
+ 		/* TRANSLATORS: fwupd refused us data */
+ 		gfu_main_error_dialog(self, _("Getting Remotes Failed"), error->message);
++		gfu_main_refresh_complete(self);
+ 		return;
+ 	}
+ 	for (guint i = 0; i < remotes->len; i++) {
+@@ -1176,6 +1190,7 @@
+ 			continue;
+ 		if (fwupd_remote_get_kind(remote) != FWUPD_REMOTE_KIND_DOWNLOAD)
+ 			continue;
++		self->refresh_count++;
+ #if FWUPD_CHECK_VERSION(2, 0, 0)
+ 		/* should this be a single async action? */
+ 		fwupd_client_refresh_remote_async(self->client,
+@@ -1192,6 +1207,7 @@
+ 						  self);
+ #endif
+ 	}
++	gfu_main_refresh_complete(self);
+ }
+ 
+ #if FWUPD_CHECK_VERSION(1, 9, 20)
+@@ -1637,6 +1653,7 @@
+ gfu_main_activate_refresh_metadata(GSimpleAction *simple, GVariant *parameter, gpointer user_data)
+ {
+ 	GfuMain *self = (GfuMain *)user_data;
++	self->refresh_count++;
+ 	fwupd_client_get_remotes_async(self->client,
+ 				       self->cancellable,
+ 				       gfu_main_get_remotes_cb,
