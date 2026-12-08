@@ -74,6 +74,7 @@ amberol
 decoder
 #Pika Backup/Borgbackup
 python3-pkgconfig
+python3-guzzle_sphinx_theme
 borgbackup
 python3-cachetools
 python3-setuptools-rust
@@ -90,7 +91,6 @@ python3-google-cloud-storage
 python3-google-crc32c
 python3-google-resumable-media
 python3-googleapis-common-protos
-python3-guzzle_sphinx_theme
 python3-httplib2
 python3-msgpack
 python3-oauth2client
