@@ -373,6 +373,7 @@ devhelp
 # gnome-power-manager
 gnome-power-manager
 # dia
+xpm-pixbuf
 dia
 # chess-clock
 chess-clock
