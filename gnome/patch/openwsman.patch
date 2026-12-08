@@ -1,1 +1,2 @@
 patch -Np1 -i $CWD/patch/openwsman/openwsman-2.7.2-gcc15-fix.patch  || { touch ${SLACK_GNOME_BUILD_DIR}/${PKGNAME}.failed ; continue ; }
+patch -Np1 -i $CWD/patch/openwsman/218.patch  || { touch ${SLACK_GNOME_BUILD_DIR}/${PKGNAME}.failed ; continue ; }
