@@ -30,8 +30,8 @@ GNOMEGITURI="https://gitlab.gnome.org/ZanderBrown/"
 DEFMODS="xpm-pixbuf"
 
 # Preferred branch to check out from if it exists (HEAD otherwise):
-#DEFBRANCH="aa91a0ff44424f74a190abc083b62f7d3b0b2ca7"
-DEFBRANCH="main"
+DEFBRANCH="98342080aa1a05c3543ff45f383681012d4a53c8"
+#DEFBRANCH="main"
 
 # Shrink the tarball by removing git repository metadata:
 SHRINK="YES"
@@ -117,7 +117,7 @@ for LOC in $MODS; do
   cd ..
 
   # Rename the directory with commit info
-  NEW_DIR="gnome-boxes-50.alpha"
+  NEW_DIR="${LOC}-${COMMIT_INFO}"
   mv ${LOC}-temp ${NEW_DIR}
 
   echo ">>   Checked out ${LOC} as ${NEW_DIR}"
