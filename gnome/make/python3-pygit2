@@ -1,4 +1,4 @@
-sed -i 's/setuptools[^"]*"/setuptools"/' pyproject.toml
+sed -i 's/"setuptools!=84\.2\.0,!=84\.2\.1"/"setuptools"/' pyproject.toml
 sed -e '/has_network/s/True/False/' -i test/utils.py
 python -m build -wn
 LANG=en_US.UTF8 python -m installer -d "${PKG}" dist/*.whl
