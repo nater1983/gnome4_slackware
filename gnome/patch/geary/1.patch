@@ -12,26 +12,27 @@ index 800b70f15..d46b28cb8 100644
  stemmer_lib_dirs = []
  if fs.is_dir('/app/lib')
    stemmer_lib_dirs += '/app/lib'
-@@ -98,7 +100,18 @@ prefix_lib = get_option('prefix') / get_option('libdir')
+@@ -100,19 +100,22 @@ prefix_lib = get_option('prefix') / get_option('libdir')
  if fs.is_dir(prefix_lib) and prefix_lib != '/usr/lib'
    stemmer_lib_dirs += prefix_lib
  endif
--libstemmer_dep = cc.find_library('stemmer', dirs: stemmer_lib_dirs)
-+
-+libstemmer_dep = cc.find_library(
-+  'stemmer',
-+  dirs: stemmer_lib_dirs,
-+  required: get_option('libstemmer'),
-+)
-+
-+if libstemmer_dep.found()
-+  add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
-+  add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
-+endif
-+
- libunwind_dep = dependency(
-   'libunwind', version: '>= 1.1', required: get_option('libunwind')
- )
+ 
+-libstemmer_dep = cc.find_library(
+-  'stemmer',
+-  dirs: stemmer_lib_dirs,
+-  required: get_option('libstemmer'),
+-)
++libstemmer_dep = declare_dependency()
+ 
+-if libstemmer_dep.found()
++if get_option('libstemmer')
++  libstemmer_dep = cc.find_library(
++    'stemmer',
++    dirs: stemmer_lib_dirs,
++  )
+   add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
+   add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
+ endif
 
 diff --git a/meson.options b/meson.options
 index b8ccb3cd3..3a1f8cbf4 100644
