@@ -53,7 +53,7 @@ gnome-dictionary
 # secrets
 python3-argon2-cffi-bindings
 python3-argon2-cffi
-construct
+python3-construct
 dateutil
 python3-decorator
 python3-pep517
