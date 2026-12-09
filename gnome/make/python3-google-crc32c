@@ -1,0 +1,18 @@
+git clone https://github.com/google/crc32c.git
+cd crc32c
+mkdir build && cd build
+cmake .. \
+  -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCMAKE_INSTALL_LIBDIR=lib64 \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_SHARED_LIBS=ON \
+  -DCRC32C_BUILD_TESTS=OFF \
+  -DCRC32C_BUILD_BENCHMARKS=OFF \
+  -DCRC32C_USE_GLOG=OFF
+make
+make install DESTDIR=$PKG
+cd ../../
+
+CFLAGS="$SLKCFLAGS -I$PKG/usr/include" \
+LDFLAGS="-L$PKG/usr/lib64" \
+python3 setup.py install --root=$PKG
