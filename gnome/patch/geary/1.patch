@@ -33,10 +33,10 @@ index 800b70f15..d46b28cb8 100644
    'libunwind', version: '>= 1.1', required: get_option('libunwind')
  )
 
-diff --git a/meson_options.txt b/meson_options.txt
+diff --git a/meson.options b/meson.options
 index b8ccb3cd3..3a1f8cbf4 100644
---- a/meson_options.txt
-+++ b/meson_options.txt
+--- a/meson.options
++++ b/meson.options
 @@ -76,3 +76,8 @@ option(
    value: false,
    description: 'Add delay in session opening (for debug purpose only)'
