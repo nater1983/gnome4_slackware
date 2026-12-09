@@ -2,17 +2,31 @@ diff --git a/meson.build b/meson.build
 index 800b70f15..d46b28cb8 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -90,7 +90,14 @@ libmath = cc.find_library('m')
- libpeas = dependency('libpeas-1.0', version: '>= 1.24.0')
+@@ -89,7 +89,9 @@ libhandy = dependency('libhandy-1', version: '>= 1.6', required: false)
+ libmath = cc.find_library('m')
+ libpeas = dependency('libpeas-2')
  libsecret = dependency('libsecret-1', version: '>= 0.11')
- libsoup = dependency('libsoup-3.0')
--libstemmer_dep = cc.find_library('stemmer')
-+libstemmer_enabled = get_option('libstemmer')
 +
-+if libstemmer_enabled
-+  libstemmer_dep = cc.find_library('stemmer', required: true)
-+else
-+  libstemmer_dep = dependency('', required: false)  # dummy
+ fs = import('fs')
++
+ stemmer_lib_dirs = []
+ if fs.is_dir('/app/lib')
+   stemmer_lib_dirs += '/app/lib'
+@@ -98,7 +100,18 @@ prefix_lib = get_option('prefix') / get_option('libdir')
+ if fs.is_dir(prefix_lib) and prefix_lib != '/usr/lib'
+   stemmer_lib_dirs += prefix_lib
+ endif
+-libstemmer_dep = cc.find_library('stemmer', dirs: stemmer_lib_dirs)
++
++libstemmer_dep = cc.find_library(
++  'stemmer',
++  dirs: stemmer_lib_dirs,
++  required: get_option('libstemmer'),
++)
++
++if libstemmer_dep.found()
++  add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
++  add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
 +endif
 +
  libunwind_dep = dependency(
