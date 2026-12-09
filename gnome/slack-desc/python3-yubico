@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+              |-----handy-ruler------------------------------------------------------|
+python3-yubico: python3-yubico (Python Yubico Client)
+python3-yubico:
+python3-yubico: A Python class for verifying Yubico One Time Passwords (OTPs)
+python3-yubico: against Yubico validation servers using validation protocol
+python3-yubico: version 2.0. Supports single and multi-OTP verification with
+python3-yubico: server response signature checking.
+python3-yubico:
+python3-yubico: Homepage: https://github.com/Kami/python-yubico-client
+python3-yubico:
+python3-yubico:
+python3-yubico:
