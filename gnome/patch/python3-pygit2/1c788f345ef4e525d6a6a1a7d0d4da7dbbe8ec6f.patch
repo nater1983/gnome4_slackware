@@ -1,0 +1,41 @@
+From 1c788f345ef4e525d6a6a1a7d0d4da7dbbe8ec6f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?J=2E=20David=20Ib=C3=A1=C3=B1ez?= <jdavid.ibp@gmail.com>
+Date: Fri, 6 Nov 2026 12:52:11 +0100
+Subject: [PATCH] Scope the setuptools exclusion to PyPy/Windows
+
+setuptools 84.2.0 and 84.2.1 misname the cffi extension as a bare .pyd
+on PyPy/Windows, which PyPy cannot import. The exclusion applied to
+all platforms, blocking distro packages built against setuptools
+84.2.x (see #1509). The bug only affects PyPy/Windows, so scope the
+exclusion with environment markers and let other platforms use any
+setuptools.
+
+The upstream fix (pypa/setuptools#5368) is not released yet, so keep
+the exclusion for PyPy/Windows until then.
+
+Assisted-by: Kimi Code
+---
+ pyproject.toml | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index a798ffd8..5f196b56 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,8 +1,13 @@
+ [build-system]
+ # setuptools 84.2.0 and 84.2.1 misname the cffi extension as a bare .pyd on
+-# PyPy/Windows, which PyPy cannot import (see pypa/setuptools#5351). Drop these
+-# exclusions once the fix is released.
+-requires = ["setuptools!=84.2.0,!=84.2.1", "cffi>=2.0"]
++# PyPy/Windows, which PyPy cannot import (see pypa/setuptools#5367). The fix
++# (pypa/setuptools#5368) is not released yet, so the exclusion is scoped with
++# environment markers to PyPy/Windows only. Drop it once the fix is released.
++requires = [
++    "setuptools!=84.2.0,!=84.2.1; platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
++    "setuptools; platform_python_implementation != 'PyPy' or sys_platform != 'win32'",
++    "cffi>=2.0",
++]
+ build-backend = "setuptools.build_meta"
+ 
+ [tool.cibuildwheel]
