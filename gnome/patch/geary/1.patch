@@ -1,20 +1,22 @@
-diff --git a/meson.options b/meson.options
-index b8ccb3cd3..3a1f8cbf4 100644
---- a/meson.options
-+++ b/meson.options
-@@ -76,3 +76,8 @@ option(
-   value: false,
-   description: 'Add delay in session opening (for debug purpose only)'
- )
-+option(
-+  'libstemmer', 
-+  type: 'boolean', 
-+  value: true,
-+       description: 'Enable support for libstemmer')
 diff --git a/meson.build b/meson.build
+index 312126a..92c2f56 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -143,13 +143,17 @@
+@@ -98,7 +98,12 @@ prefix_lib = get_option('prefix') / get_option('libdir')
+ if fs.is_dir(prefix_lib) and prefix_lib != '/usr/lib'
+   stemmer_lib_dirs += prefix_lib
+ endif
+-libstemmer_dep = cc.find_library('stemmer', dirs: stemmer_lib_dirs)
++libstemmer_dep = declare_dependency()
++if get_option('libstemmer')
++  libstemmer_dep = cc.find_library('stemmer', dirs: stemmer_lib_dirs)
++  add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
++  add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
++endif
+ libunwind_dep = dependency(
+   'libunwind', version: '>= 1.1', required: get_option('libunwind')
+ )
+@@ -143,13 +148,16 @@ if fs.is_dir(prefix_include) and prefix_include != '/usr/include'
    libstemmer_include += include_directories(prefix_include)
  endif
  
@@ -26,7 +28,6 @@ diff --git a/meson.build b/meson.build
 -  include_directories: libstemmer_include,
 -)
 +libstemmer = declare_dependency()
-+
 +if get_option('libstemmer')
 +  libstemmer = declare_dependency(
 +    dependencies: [
@@ -39,10 +40,25 @@ diff --git a/meson.build b/meson.build
  
  # Required until libhandy 1.2.1 is GA
  libhandy_vapi = ''
+diff --git a/meson.options b/meson.options
+index b8ccb3c..14fac54 100644
+--- a/meson.options
++++ b/meson.options
+@@ -76,3 +76,9 @@ option(
+   value: false,
+   description: 'Add delay in session opening (for debug purpose only)'
+ )
++option(
++  'libstemmer',
++  type: 'boolean',
++  value: true,
++  description: 'Enable support for libstemmer'
++)
 diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/common-fts-search-query.vala
+index e8b7304..e9dcca8 100644
 --- a/src/engine/common/common-fts-search-query.vala
 +++ b/src/engine/common/common-fts-search-query.vala
-@@ -19,14 +19,21 @@
+@@ -19,14 +19,21 @@ internal class Geary.FtsSearchQuery : Geary.SearchQuery {
  
      private bool is_all_negated = true;
  
@@ -66,7 +82,7 @@ diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/
  
          foreach (var term in this.expression) {
              // Use this brittle form of type checking for performance
-@@ -37,9 +44,11 @@
+@@ -37,9 +44,11 @@ internal class Geary.FtsSearchQuery : Geary.SearchQuery {
                  // Pre-stem search terms up front since the stemmed
                  // form is needed in a few different places
                  var text = (SearchQuery.EmailTextTerm) term;
@@ -78,7 +94,7 @@ diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/
              }
              if (!term.is_negated) {
                  this.is_all_negated = false;
-@@ -194,6 +203,7 @@
+@@ -194,6 +203,7 @@ internal class Geary.FtsSearchQuery : Geary.SearchQuery {
       *
       * Otherwise, the stem for the term is returned.
       */
@@ -86,7 +102,7 @@ diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/
      private void stem_search_terms(SearchQuery.EmailTextTerm text) {
          var stemmed_terms = new Gee.ArrayList<string?>();
          foreach (var term in text.terms) {
-@@ -218,6 +228,7 @@
+@@ -218,6 +228,7 @@ internal class Geary.FtsSearchQuery : Geary.SearchQuery {
          }
          text.set_data(EMAIL_TEXT_STEMMED_TERMS, stemmed_terms);
      }
@@ -95,9 +111,10 @@ diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/
      private bool sql_add_term_conditions(GLib.StringBuilder sql,
                                           bool have_added_sql_condition) {
 diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engine/imap-engine/imap-engine-generic-account.vala
+index 6bc4dc1..2c4142c 100644
 --- a/src/engine/imap-engine/imap-engine-generic-account.vala
 +++ b/src/engine/imap-engine/imap-engine-generic-account.vala
-@@ -60,7 +60,9 @@
+@@ -60,7 +60,9 @@ private abstract class Geary.ImapEngine.GenericAccount : Geary.Account {
      private Gee.Map<Folder.SpecialUse,Gee.List<string>> special_search_names =
          new Gee.HashMap<Folder.SpecialUse,Gee.List<string>>();
  
@@ -107,7 +124,7 @@ diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engin
  
  
      protected GenericAccount(AccountInformation config,
-@@ -109,7 +111,9 @@
+@@ -109,7 +111,9 @@ private abstract class Geary.ImapEngine.GenericAccount : Geary.Account {
          this.db_vacuum_monitor = local.vacuum_monitor;
  
          compile_special_search_names();
@@ -117,7 +134,7 @@ diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engin
      }
  
      /** {@inheritDoc} */
-@@ -587,7 +591,11 @@
+@@ -587,7 +591,11 @@ private abstract class Geary.ImapEngine.GenericAccount : Geary.Account {
          Gee.List<SearchQuery.Term> expression,
          string text
      ) throws GLib.Error {
@@ -129,7 +146,7 @@ diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engin
      }
  
      public override async Gee.MultiMap<Geary.Email, Geary.FolderPath?>? local_search_message_id_async(
-@@ -1080,6 +1088,7 @@
+@@ -1080,6 +1088,7 @@ private abstract class Geary.ImapEngine.GenericAccount : Geary.Account {
              throw new EngineError.OPEN_REQUIRED("Account %s not opened", to_string());
      }
  
@@ -137,7 +154,7 @@ diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engin
      private string find_appropriate_search_stemmer() {
          // Unfortunately, the stemmer library only accepts the full
          // language name for the stemming algorithm. This translates
-@@ -1122,6 +1131,7 @@
+@@ -1122,6 +1131,7 @@ private abstract class Geary.ImapEngine.GenericAccount : Geary.Account {
  
          return "english";
      }
@@ -145,10 +162,26 @@ diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engin
  
      private void on_operation_error(AccountOperation op, Error error) {
          notify_service_problem(this.information.incoming, error);
+diff --git a/src/meson.build b/src/meson.build
+index f6243ca..7f737f6 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -163,7 +163,9 @@ if valadoc.found()
+   valadoc_dep_args += [ '--pkg', 'libhandy-1' ]
+   valadoc_dep_args += [ '--pkg', 'config' ]
+   valadoc_dep_args += [ '--pkg', 'icu-uc' ]
+-  valadoc_dep_args += [ '--pkg', 'libstemmer' ]
++  if get_option('libstemmer')
++    valadoc_dep_args += [ '--pkg', 'libstemmer' ]
++  endif
+   valadoc_dep_args += [ '--pkg', 'posix' ]
+ 
+   valadoc_vapidir_args = []
 diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/common/common-fts-search-query-test.vala
+index c8583b4..fd6d026 100644
 --- a/test/engine/common/common-fts-search-query-test.vala
 +++ b/test/engine/common/common-fts-search-query-test.vala
-@@ -11,13 +11,17 @@
+@@ -11,13 +11,17 @@ public class Geary.FtsSearchQueryTest : TestCase {
      private GLib.File? tmp_dir = null;
      private Geary.AccountInformation? config = null;
      private ImapDB.Account? account = null;
@@ -166,7 +199,7 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
          add_test("email_text_terms_specific", email_text_terms_specific);
          add_test("email_text_terms_disjunction", email_text_terms_disjunction);
          add_test("email_flag_terms", email_flag_terms);
-@@ -46,7 +50,9 @@
+@@ -46,7 +50,9 @@ public class Geary.FtsSearchQueryTest : TestCase {
          );
          this.account.open_async.end(async_result());
  
@@ -176,7 +209,7 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
  
          Db.Context.enable_sql_logging = true;
      }
-@@ -54,7 +60,9 @@
+@@ -54,7 +60,9 @@ public class Geary.FtsSearchQueryTest : TestCase {
      public override void tear_down() throws GLib.Error {
          Db.Context.enable_sql_logging = false;
  
@@ -186,7 +219,7 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
  
          this.account.close_async.begin(
              null,
-@@ -104,6 +112,7 @@
+@@ -104,6 +112,7 @@ public class Geary.FtsSearchQueryTest : TestCase {
          assert_queries(all_to_all_term);
      }
  
@@ -194,7 +227,7 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
      public void email_text_terms_stemmed() throws GLib.Error {
          var single_all_term = new_search_query(
              { new Geary.SearchQuery.EmailTextTerm(ALL, CONSERVATIVE, "universal")},
-@@ -129,6 +138,7 @@
+@@ -129,6 +138,7 @@ public class Geary.FtsSearchQueryTest : TestCase {
          );
          assert_queries(all_to_term);
      }
@@ -202,7 +235,7 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
  
      public void email_text_terms_specific() throws GLib.Error {
          var single_term = new_search_query(
-@@ -200,11 +210,18 @@
+@@ -200,11 +210,18 @@ public class Geary.FtsSearchQueryTest : TestCase {
      private FtsSearchQuery new_search_query(Geary.SearchQuery.Term[] ops,
                                              string raw)
          throws GLib.Error {
@@ -221,17 +254,3 @@ diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/
      }
  
      private void assert_queries(FtsSearchQuery query) throws GLib.Error {
-diff --git a/src/meson.build b/src/meson.build
---- a/src/meson.build
-+++ b/src/meson.build
-@@ -163,7 +163,9 @@
-   valadoc_dep_args += [ '--pkg', 'libhandy-1' ]
-   valadoc_dep_args += [ '--pkg', 'config' ]
-   valadoc_dep_args += [ '--pkg', 'icu-uc' ]
--  valadoc_dep_args += [ '--pkg', 'libstemmer' ]
-+  if get_option('libstemmer')
-+    valadoc_dep_args += [ '--pkg', 'libstemmer' ]
-+  endif
-   valadoc_dep_args += [ '--pkg', 'posix' ]
- 
-   valadoc_vapidir_args = []
