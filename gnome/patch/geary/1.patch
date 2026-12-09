@@ -16,6 +16,7 @@ diff --git a/meson.build b/meson.build
    add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
    add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
  endif
+
 diff --git a/meson.options b/meson.options
 --- a/meson.options
 +++ b/meson.options
