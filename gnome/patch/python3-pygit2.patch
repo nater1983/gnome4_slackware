@@ -1,0 +1,1 @@
+patch -Np1 -i $CWD/patch/python3-pygit2/1c788f345ef4e525d6a6a1a7d0d4da7dbbe8ec6f.patch || { touch ${SLACK_GNOME_BUILD_DIR}/${PKGNAME}.failed ; continue ; }
