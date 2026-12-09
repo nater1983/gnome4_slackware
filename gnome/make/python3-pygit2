@@ -1,4 +1,4 @@
 sed -i 's/"setuptools!=84\.2\.0,!=84\.2\.1"/"setuptools"/' pyproject.toml
-sed -e '/has_network/s/True/False/' -i test/utils.py
-python -m build -wn
-LANG=en_US.UTF8 python -m installer -d "${PKG}" dist/*.whl
+sed -i '/has_network/s/True/False/' test/utils.py
+python3 -m build --wheel --no-isolation --skip-dependency-check
+LANG=en_US.UTF-8 python3 -m installer --destdir="$PKG" dist/*.whl
