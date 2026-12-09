@@ -1,38 +1,3 @@
-diff --git a/meson.build b/meson.build
-index 800b70f15..d46b28cb8 100644
---- a/meson.build
-+++ b/meson.build
-@@ -89,7 +89,9 @@ libhandy = dependency('libhandy-1', version: '>= 1.6', required: false)
- libmath = cc.find_library('m')
- libpeas = dependency('libpeas-2')
- libsecret = dependency('libsecret-1', version: '>= 0.11')
-+
- fs = import('fs')
-+
- stemmer_lib_dirs = []
- if fs.is_dir('/app/lib')
-   stemmer_lib_dirs += '/app/lib'
-@@ -98,7 +100,18 @@ prefix_lib = get_option('prefix') / get_option('libdir')
- if fs.is_dir(prefix_lib) and prefix_lib != '/usr/lib'
-   stemmer_lib_dirs += prefix_lib
- endif
--libstemmer_dep = cc.find_library('stemmer', dirs: stemmer_lib_dirs)
-+
-+libstemmer_dep = cc.find_library(
-+  'stemmer',
-+  dirs: stemmer_lib_dirs,
-+  required: get_option('libstemmer'),
-+)
-+
-+if libstemmer_dep.found()
-+  add_project_arguments('--define=HAVE_LIBSTEMMER', language: 'vala')
-+  add_project_arguments('-DHAVE_LIBSTEMMER', language: 'c')
-+endif
-+
- libunwind_dep = dependency(
-   'libunwind', version: '>= 1.1', required: get_option('libunwind')
- )
-
 diff --git a/meson.options b/meson.options
 index b8ccb3cd3..3a1f8cbf4 100644
 --- a/meson.options
@@ -46,3 +11,227 @@ index b8ccb3cd3..3a1f8cbf4 100644
 +  type: 'boolean', 
 +  value: true,
 +       description: 'Enable support for libstemmer')
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -143,13 +143,17 @@
+   libstemmer_include += include_directories(prefix_include)
+ endif
+ 
+-libstemmer = declare_dependency(
+-  dependencies: [
+-    valac.find_library('libstemmer', dirs: [vapi_dir]),
+-    libstemmer_dep,
+-  ],
+-  include_directories: libstemmer_include,
+-)
++libstemmer = declare_dependency()
++
++if get_option('libstemmer')
++  libstemmer = declare_dependency(
++    dependencies: [
++      valac.find_library('libstemmer', dirs: [vapi_dir]),
++      libstemmer_dep,
++    ],
++    include_directories: libstemmer_include,
++  )
++endif
+ 
+ # Required until libhandy 1.2.1 is GA
+ libhandy_vapi = ''
+diff --git a/src/engine/common/common-fts-search-query.vala b/src/engine/common/common-fts-search-query.vala
+--- a/src/engine/common/common-fts-search-query.vala
++++ b/src/engine/common/common-fts-search-query.vala
+@@ -19,14 +19,21 @@
+ 
+     private bool is_all_negated = true;
+ 
++#if HAVE_LIBSTEMMER
+     private unowned SnowBall.Stemmer stemmer;
++#endif
+ 
+ 
+     public FtsSearchQuery(Gee.List<SearchQuery.Term> expression,
+-                          string raw,
+-                          SnowBall.Stemmer stemmer) {
++                          string raw
++#if HAVE_LIBSTEMMER
++                          , SnowBall.Stemmer stemmer
++#endif
++                          ) {
+         base(expression, raw);
++#if HAVE_LIBSTEMMER
+         this.stemmer = stemmer;
++#endif
+ 
+         foreach (var term in this.expression) {
+             // Use this brittle form of type checking for performance
+@@ -37,9 +44,11 @@
+                 // Pre-stem search terms up front since the stemmed
+                 // form is needed in a few different places
+                 var text = (SearchQuery.EmailTextTerm) term;
++#if HAVE_LIBSTEMMER
+                 if (text.matching_strategy.is_stemming_enabled()) {
+                     stem_search_terms(text);
+                 }
++#endif
+             }
+             if (!term.is_negated) {
+                 this.is_all_negated = false;
+@@ -194,6 +203,7 @@
+      *
+      * Otherwise, the stem for the term is returned.
+      */
++#if HAVE_LIBSTEMMER
+     private void stem_search_terms(SearchQuery.EmailTextTerm text) {
+         var stemmed_terms = new Gee.ArrayList<string?>();
+         foreach (var term in text.terms) {
+@@ -218,6 +228,7 @@
+         }
+         text.set_data(EMAIL_TEXT_STEMMED_TERMS, stemmed_terms);
+     }
++#endif
+ 
+     private bool sql_add_term_conditions(GLib.StringBuilder sql,
+                                          bool have_added_sql_condition) {
+diff --git a/src/engine/imap-engine/imap-engine-generic-account.vala b/src/engine/imap-engine/imap-engine-generic-account.vala
+--- a/src/engine/imap-engine/imap-engine-generic-account.vala
++++ b/src/engine/imap-engine/imap-engine-generic-account.vala
+@@ -60,7 +60,9 @@
+     private Gee.Map<Folder.SpecialUse,Gee.List<string>> special_search_names =
+         new Gee.HashMap<Folder.SpecialUse,Gee.List<string>>();
+ 
++#if HAVE_LIBSTEMMER
+     private SnowBall.Stemmer stemmer;
++#endif
+ 
+ 
+     protected GenericAccount(AccountInformation config,
+@@ -109,7 +111,9 @@
+         this.db_vacuum_monitor = local.vacuum_monitor;
+ 
+         compile_special_search_names();
++#if HAVE_LIBSTEMMER
+         this.stemmer = new SnowBall.Stemmer(find_appropriate_search_stemmer());
++#endif
+     }
+ 
+     /** {@inheritDoc} */
+@@ -587,7 +591,11 @@
+         Gee.List<SearchQuery.Term> expression,
+         string text
+     ) throws GLib.Error {
++#if HAVE_LIBSTEMMER
+         return new FtsSearchQuery(expression, text, this.stemmer);
++#else
++        return new FtsSearchQuery(expression, text);
++#endif
+     }
+ 
+     public override async Gee.MultiMap<Geary.Email, Geary.FolderPath?>? local_search_message_id_async(
+@@ -1080,6 +1088,7 @@
+             throw new EngineError.OPEN_REQUIRED("Account %s not opened", to_string());
+     }
+ 
++#if HAVE_LIBSTEMMER
+     private string find_appropriate_search_stemmer() {
+         // Unfortunately, the stemmer library only accepts the full
+         // language name for the stemming algorithm. This translates
+@@ -1122,6 +1131,7 @@
+ 
+         return "english";
+     }
++#endif
+ 
+     private void on_operation_error(AccountOperation op, Error error) {
+         notify_service_problem(this.information.incoming, error);
+diff --git a/test/engine/common/common-fts-search-query-test.vala b/test/engine/common/common-fts-search-query-test.vala
+--- a/test/engine/common/common-fts-search-query-test.vala
++++ b/test/engine/common/common-fts-search-query-test.vala
+@@ -11,13 +11,17 @@
+     private GLib.File? tmp_dir = null;
+     private Geary.AccountInformation? config = null;
+     private ImapDB.Account? account = null;
++#if HAVE_LIBSTEMMER
+     private SnowBall.Stemmer? stemmer = null;
++#endif
+ 
+ 
+     public FtsSearchQueryTest() {
+         base("Geary.FtsSearchQueryTest");
+         add_test("email_text_terms", email_text_terms);
++#if HAVE_LIBSTEMMER
+         add_test("email_text_terms_stemmed", email_text_terms_stemmed);
++#endif
+         add_test("email_text_terms_specific", email_text_terms_specific);
+         add_test("email_text_terms_disjunction", email_text_terms_disjunction);
+         add_test("email_flag_terms", email_flag_terms);
+@@ -46,7 +50,9 @@
+         );
+         this.account.open_async.end(async_result());
+ 
++#if HAVE_LIBSTEMMER
+         this.stemmer = new SnowBall.Stemmer("english");
++#endif
+ 
+         Db.Context.enable_sql_logging = true;
+     }
+@@ -54,7 +60,9 @@
+     public override void tear_down() throws GLib.Error {
+         Db.Context.enable_sql_logging = false;
+ 
++#if HAVE_LIBSTEMMER
+         this.stemmer = null;
++#endif
+ 
+         this.account.close_async.begin(
+             null,
+@@ -104,6 +112,7 @@
+         assert_queries(all_to_all_term);
+     }
+ 
++#if HAVE_LIBSTEMMER
+     public void email_text_terms_stemmed() throws GLib.Error {
+         var single_all_term = new_search_query(
+             { new Geary.SearchQuery.EmailTextTerm(ALL, CONSERVATIVE, "universal")},
+@@ -129,6 +138,7 @@
+         );
+         assert_queries(all_to_term);
+     }
++#endif
+ 
+     public void email_text_terms_specific() throws GLib.Error {
+         var single_term = new_search_query(
+@@ -200,11 +210,18 @@
+     private FtsSearchQuery new_search_query(Geary.SearchQuery.Term[] ops,
+                                             string raw)
+         throws GLib.Error {
++#if HAVE_LIBSTEMMER
+         return new FtsSearchQuery(
+             new Gee.ArrayList<Geary.SearchQuery.Term>.wrap(ops),
+             raw,
+             this.stemmer
+         );
++#else
++        return new FtsSearchQuery(
++            new Gee.ArrayList<Geary.SearchQuery.Term>.wrap(ops),
++            raw
++        );
++#endif
+     }
+ 
+     private void assert_queries(FtsSearchQuery query) throws GLib.Error {
+diff --git a/src/meson.build b/src/meson.build
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -163,7 +163,9 @@
+   valadoc_dep_args += [ '--pkg', 'libhandy-1' ]
+   valadoc_dep_args += [ '--pkg', 'config' ]
+   valadoc_dep_args += [ '--pkg', 'icu-uc' ]
+-  valadoc_dep_args += [ '--pkg', 'libstemmer' ]
++  if get_option('libstemmer')
++    valadoc_dep_args += [ '--pkg', 'libstemmer' ]
++  endif
+   valadoc_dep_args += [ '--pkg', 'posix' ]
+ 
+   valadoc_vapidir_args = []
