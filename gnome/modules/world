@@ -65,6 +65,7 @@ python3-validators
 python3-zxcvbn
 python3-zxcvbn_rs_py
 python3-pykcs11
+python3-yubico
 secrets
 # boatswain
 hidapi
