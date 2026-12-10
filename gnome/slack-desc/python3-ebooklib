@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                |-----handy-ruler------------------------------------------------------|
+python3-ebooklib: python3-ebooklib (EPUB2/EPUB3 library for Python)
+python3-ebooklib:
+python3-ebooklib: EbookLib is a Python library for managing EPUB2 and EPUB3 files.
+python3-ebooklib: It can read and write EPUB files programmatically, with support
+python3-ebooklib: for covers, table of contents, spine, guide, and metadata. The
+python3-ebooklib: API is designed to be simple while still making complex things
+python3-ebooklib: possible. Ships with type annotations.
+python3-ebooklib:
+python3-ebooklib: Homepage: https://github.com/aerkalov/ebooklib
+python3-ebooklib:
+python3-ebooklib:
