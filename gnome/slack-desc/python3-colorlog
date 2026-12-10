@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description. Line
+# up the first '|' above the ':' following the base package name, and the '|'
+# on the right side marks the last column you can put a character in. You must
+# make exactly 11 lines for the formatting to be correct. It's also
+# customary to leave one space after the ':'.
+
+                |-----handy-ruler------------------------------------------------------|
+python3-colorlog: python3-colorlog (colored output for Python's logging module)
+python3-colorlog:
+python3-colorlog: colorlog adds colors to the output of Python's logging module.
+python3-colorlog: It provides ColoredFormatter, a drop-in logging.Formatter with
+python3-colorlog: per-level colors, secondary log colors, 256-color support and
+python3-colorlog: custom log level support. Colors are disabled automatically on
+python3-colorlog: non-TTY streams; NO_COLOR and FORCE_COLOR are honored.
+python3-colorlog:
+python3-colorlog: Works with dictConfig and fileConfig.
+python3-colorlog:
+python3-colorlog: Homepage: https://github.com/borntyping/python-colorlog
