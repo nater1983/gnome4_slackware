@@ -135,6 +135,7 @@ python3-unidecode
 python3-modern.colorthief
 python3-jwt
 python3-pypdf
+python3-colorlog
 komikku
 # Commit
 Commit
