@@ -1,0 +1,2 @@
+sed -i "s|set(X265_VERSION \"unknown\")|set(X265_VERSION \"${MODULAR_PACKAGE_VERSION}\")|" \
+  $TMP/${PRGNAM}_$VERSION/source/cmake/Version.cmake
