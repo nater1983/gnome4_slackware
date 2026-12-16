@@ -11,11 +11,8 @@ CXXFLAGS="$SLKCFLAGS -std=c++17 -flto=auto" \
 ./configure \
     "${GNOME_MAKE_ARGS[@]}" \
     --enable-ucs4
-sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
-
-cd python
-python3 -m build --wheel --no-isolation
-python3 -m installer --destdir "$PKG" dist/*.whl
-cd ..
 make
 make install DESTDIR=$PKG
+
+python3 -m build --wheel --no-isolation
+python3 -m installer --destdir "$PKG" dist/*.whl
