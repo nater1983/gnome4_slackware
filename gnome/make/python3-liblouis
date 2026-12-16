@@ -11,6 +11,7 @@ CXXFLAGS="$SLKCFLAGS -std=c++17 -flto=auto" \
 ./configure \
     "${GNOME_MAKE_ARGS[@]}" \
     --enable-ucs4
+sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
 make
 make install DESTDIR=$PKG
 
