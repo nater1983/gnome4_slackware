@@ -1,5 +1,5 @@
 # Delete all .a files in the gstreamer-1.0 directory
-rm -f "$PKG/usr/lib64/gstreamer-1.0/"*.a
+rm -f "$PKG/usr/lib${LIBDIRSUFFIX}/gstreamer-1.0/"*.a
 cd video/gtk4 &&
 cargo build --release
 install -vm755 ../../target/release/libgstgtk4.so $PKG/usr/lib${LIBDIRSUFFIX}/gstreamer-1.0
