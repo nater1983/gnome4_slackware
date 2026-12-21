@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+               |-----handy-ruler------------------------------------------------------|
+python3-ipython: python3-ipython (Productive interactive computing)
+python3-ipython:
+python3-ipython: IPython (Interactive Python) is a command shell for interactive
+python3-ipython: computing, originally developed for Python. It offers object
+python3-ipython: introspection, rich media, shell syntax, tab completion, and
+python3-ipython: persistent history. It also provides extensible magic commands,
+python3-ipython: session logging, pdb and profiler integration, and can be
+python3-ipython: embedded in other Python programs.
+python3-ipython:
+python3-ipython: Homepage: https://ipython.org
+python3-ipython:
