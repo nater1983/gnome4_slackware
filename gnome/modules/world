@@ -391,5 +391,6 @@ python3-matplotlib-inline
 python3-pexpect
 python3-prompt-toolkit
 python3-stack-data
+python3-matplotlib
 python3-ipython
 accerciser
