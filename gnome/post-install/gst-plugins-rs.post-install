@@ -1,4 +1,5 @@
 # Delete all .a files in the gstreamer-1.0 directory
+
 rm -f "$PKG/usr/lib${LIBDIRSUFFIX}/gstreamer-1.0/"*.a
-install -D -m 0644 build/plugins/gstgtk4.pc \
-  "$PKG/usr/lib${LIBDIRSUFFIX}/pkgconfig/gstgtk4.pc"
+mkdir -p $PKG/usr/lib64/pkgconfig
+install -m 0644 build/plugins/*.pc $PKG/usr/lib64/pkgconfig/
