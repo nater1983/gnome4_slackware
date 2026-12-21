@@ -379,13 +379,13 @@ dia
 # chess-clock
 chess-clock
 # accerciser
-python3-wcwidth
-python3-ptyprocess
 python3-asttokens
 python3-executing
+python3-ptyprocess
 python3-pure-eval
 python3-pygments
 python3-traitlets
+python3-wcwidth
 python3-ipython-pygments-lexers
 python3-matplotlib-inline
 python3-pexpect
