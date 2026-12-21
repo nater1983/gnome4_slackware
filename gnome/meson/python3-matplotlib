@@ -5,7 +5,8 @@ cd build
   meson setup ..\
     "${GNOME_BUILD_ARGS[@]}" \
     $GNOME_OPT_ARGS \
-    -Dsystem-freetype=true
+    -Dsystem-freetype=true \
+    -Dsystem-libraqm=true
   "${NINJA:=ninja}"
   DESTDIR=$PKG $NINJA install
 cd ..
