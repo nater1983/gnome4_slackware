@@ -378,3 +378,6 @@ xpm-pixbuf
 dia
 # chess-clock
 chess-clock
+# accerciser
+python3-ipython
+accerciser
