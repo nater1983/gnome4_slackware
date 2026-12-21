@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+               |-----handy-ruler------------------------------------------------------|
+python3-pexpect: python3-pexpect (spawn and control child applications)
+python3-pexpect:
+python3-pexpect: Pexpect is a pure Python module for spawning child applications,
+python3-pexpect: controlling them, and responding to expected patterns in their
+python3-pexpect: output. It can automate interactive programs such as ssh, ftp, and
+python3-pexpect: passwd.
+python3-pexpect:
+python3-pexpect:
+python3-pexpect:
+python3-pexpect: Homepage: https://github.com/pexpect/pexpect
+python3-pexpect:

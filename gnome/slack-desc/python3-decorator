@@ -8,12 +8,12 @@
                  |-----handy-ruler------------------------------------------------------|
 python3-decorator: python3-decorator (decorators for humans)
 python3-decorator:
-python3-decorator: The goal of the decorator module is to make it easy to define
-python3-decorator: signature-preserving function decorators and decorator factories. It
-python3-decorator: also includes an implementation of multiple dispatch and other
-python3-decorator: niceties (please check the docs).
+python3-decorator: The decorator module simplifies writing signature-preserving function
+python3-decorator: decorators and decorator factories in Python.
+python3-decorator:
+python3-decorator:
+python3-decorator:
+python3-decorator:
 python3-decorator:
 python3-decorator: Homepage: https://github.com/micheles/decorator
-python3-decorator:
-python3-decorator:
 python3-decorator:

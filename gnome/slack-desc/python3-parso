@@ -9,11 +9,11 @@
 python3-parso: python3-parso (Python parser)
 python3-parso:
 python3-parso: Parso is a Python parser that supports error recovery and round-trip
-python3-parso: parsing for different Python versions (in multiple Python versions).
-python3-parso: Parso is also able to list multiple syntax errors in your python file.
+python3-parso: parsing for different Python versions. It is used by jedi.
 python3-parso:
 python3-parso:
 python3-parso:
 python3-parso:
 python3-parso:
+python3-parso: Homepage: https://github.com/davidhalter/parso
 python3-parso:

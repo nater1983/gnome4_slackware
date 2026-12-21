@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                  |-----handy-ruler------------------------------------------------------|
+python3-stack-data: python3-stack-data (stack frame data for tracebacks)
+python3-stack-data:
+python3-stack-data: stack_data extracts data from stack frames and tracebacks, and marks
+python3-stack-data: the relevant pieces of source code, to make pretty and informative
+python3-stack-data: tracebacks. It is used by IPython.
+python3-stack-data:
+python3-stack-data:
+python3-stack-data:
+python3-stack-data:
+python3-stack-data: Homepage: https://github.com/alexmojaki/stack_data
+python3-stack-data:

@@ -11,9 +11,9 @@ python3-ipython:
 python3-ipython: IPython (Interactive Python) is a command shell for interactive
 python3-ipython: computing, originally developed for Python. It offers object
 python3-ipython: introspection, rich media, shell syntax, tab completion, and
-python3-ipython: persistent history. It also provides extensible magic commands,
-python3-ipython: session logging, pdb and profiler integration, and can be
-python3-ipython: embedded in other Python programs.
+python3-ipython: persistent history, plus extensible magic commands, session logging,
+python3-ipython: pdb and profiler integration, and embedding in other programs.
+python3-ipython:
 python3-ipython:
 python3-ipython: Homepage: https://ipython.org
 python3-ipython:

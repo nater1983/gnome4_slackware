@@ -9,11 +9,11 @@
 accerciser: accerciser (interactive accessibility explorer)
 accerciser:
 accerciser: Accerciser is an interactive Python accessibility explorer for the
-accerciser: GNOME desktop. It uses AT-SPI to inspect and control widgets,
-accerciser: allowing you to check whether an application is providing correct
-accerciser: information to assistive technologies and automated test
-accerciser: frameworks. It has a simple plugin framework for creating custom
-accerciser: views of accessibility information.
+accerciser: GNOME desktop. It uses AT-SPI to inspect and control widgets, so you
+accerciser: can check whether an application provides correct information to
+accerciser: assistive technologies and automated test frameworks. It has a simple
+accerciser: plugin framework for creating custom views of accessibility
+accerciser: information.
 accerciser:
 accerciser: Homepage: https://gitlab.gnome.org/GNOME/accerciser
 accerciser:
