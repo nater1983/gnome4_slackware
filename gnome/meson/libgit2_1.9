@@ -3,7 +3,8 @@ cd cmake-build
   cmake "Unix Makefiles" .. \
     "${GNOME_CMAKE_ARGS[@]}" \
     -DUSE_SSH=ON \
-    -Wno-author
+    -Wno-author \
+    -G Ninja
       "${NINJA:=ninja}"
       DESTDIR=$PKG $NINJA install
     cd ..
