@@ -8,7 +8,7 @@ cd cmake-build
     -DUSE_HTTP_PARSER=system \
     -DUSE_SSH=ON \
     -DUSE_NTLMCLIENT=OFF \
-     -G Ninja
+    -G Ninja
       "${NINJA:=ninja}"
       DESTDIR=$PKG $NINJA install
     cd ..
