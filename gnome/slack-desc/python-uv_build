@@ -8,10 +8,10 @@
                |-----handy-ruler------------------------------------------------------|
 python-uv_build: python-uv_build (The uv build backend)
 python-uv_build:
-python-uv_build: This package is a slimmed down version of uv containing only the build backend
+python-uv_build: This package is a slimmed down version of uv containing only the
+python-uv_build: build backend.
 python-uv_build:
 python-uv_build: Homepage: https://pypi.org/project/uv-build
-python-uv_build:
 python-uv_build:
 python-uv_build:
 python-uv_build:
