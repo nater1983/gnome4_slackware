@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+              |-----handy-ruler------------------------------------------------------|
+python3-cycler: python3-cycler (composable style cycles)
+python3-cycler:
+python3-cycler: Cycler composes keyword arguments into cycles that can be combined,
+python3-cycler: sliced, and iterated over. It is used by matplotlib.
+python3-cycler:
+python3-cycler:
+python3-cycler:
+python3-cycler:
+python3-cycler:
+python3-cycler: Homepage: https://github.com/matplotlib/cycler
+python3-cycler:

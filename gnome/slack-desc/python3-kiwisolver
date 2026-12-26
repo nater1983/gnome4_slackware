@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.
+# Line up the first '|' above the ':' following the base package name, and
+# the '|' on the right side marks the last column you can put a character in.
+# You must make exactly 11 lines for the formatting to be correct.  It's also
+# customary to leave one space after the ':' except on otherwise blank lines.
+
+                  |-----handy-ruler------------------------------------------------------|
+python3-kiwisolver: python3-kiwisolver (fast Kiwi constraint solver)
+python3-kiwisolver:
+python3-kiwisolver: Kiwisolver is an efficient C++ implementation of the Cassowary
+python3-kiwisolver: constraint solving algorithm, with Python bindings. It is used by
+python3-kiwisolver: matplotlib.
+python3-kiwisolver:
+python3-kiwisolver:
+python3-kiwisolver:
+python3-kiwisolver:
+python3-kiwisolver: Homepage: https://github.com/nucleic/kiwi
+python3-kiwisolver:
