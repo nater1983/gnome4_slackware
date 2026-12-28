@@ -1,2 +1,8 @@
 # Preserve config file
 mv $PKG/etc/geoclue/geoclue.conf $PKG/etc/geoclue/geoclue.conf.new
+
+mkdir -p $PKG/etc/geoclue/conf.d
+cat << 'EOF' > $PKG/etc/geoclue/conf.d/90-enable-positon-location-service.conf
+[wifi]
+url=https://api.positon.xyz/v1/geolocate?key=56aba903-ae67-4f26-919b-15288b44bda9
+EOF
