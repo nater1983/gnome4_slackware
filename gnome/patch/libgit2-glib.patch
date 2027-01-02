@@ -1,0 +1,2 @@
+patch -Np1 -i $CWD/patch/libgit2-glib/0001-Fix-definition-of-GGIT_VERSION_HEX.patch || { touch ${SLACK_GNOME_BUILD_DIR}/${PKGNAME}.failed ; continue ; }
+patch -Np1 -i $CWD/patch/libgit2-glib/0002-Compatibility-changes-for-libgit2-2.0.0.patch || { touch ${SLACK_GNOME_BUILD_DIR}/${PKGNAME}.failed ; continue ; }
